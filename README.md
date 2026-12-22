@@ -8,7 +8,8 @@ Supplemental Material and ancillary files for
 The folder [`anc/`](anc/) contains the typeset Supplemental Material, the separate document on the stochastic sector of
 dark matter, and the machine-readable lists that the paper summarizes. All lists are in exact rational arithmetic.
 Equations, tables and sections of the paper are referred to by their LaTeX labels (for example `eq:Gfit`), which are
-printed in typewriter font in the documents and used as keys in the data files.
+printed in typewriter font in the documents. Equations, tables and sections of the Supplemental Material are cited by
+their numbers.
 
 ## Documents
 
@@ -44,15 +45,15 @@ Appendix C the *f*-free form of the mixed bispectrum.
 Each `.m` file is valid Mathematica input (`Get["file.m"]` defines the lists) and is parsed line by line in Python.
 Values are exact integers and rationals, or strings.
 
-| File | Content | Paper |
+| File | Content | Reference |
 |---|---|---|
-| [`theta_templates.m`](anc/theta_templates.m) | The seven three-leg templates Θ<sub>T</sub> of the stress sector in closed form, with exact check values | `eq:templates`, `eq:Theta313` |
-| [`s_matrix.m`](anc/s_matrix.m) | The *s* matrix: the 42 dressed stress labels over the minimal counterterm set | `tab:smatrix` |
-| [`thetadm.m`](anc/thetadm.m) | θ<sup>DM</sup><sub>a</sub>, the divergent parts of the 49 amplitudes of the counterterm at the matter point, in units of σ<sup>2</sup><sub>−2</sub>(Λ) | `tab:thetadm` |
-| [`p24_block.m`](anc/p24_block.m) | The P<sup>ctr</sup><sub>24</sub> block of the two-loop power spectrum counterterm (102 rows) | `tab:H` |
-| [`dh_weights.m`](anc/dh_weights.m) | Double-hard weights of the tracer kernels (103 weights at k<sup>4</sup>, k<sup>2</sup>, k<sup>0</sup>) and of dark matter | `eq:P15dhtr` |
-| [`stoch_kernels.m`](anc/stoch_kernels.m) | The 73 kernels of the stochastic trispectrum bases G<sub>3</sub> (53), G<sub>2</sub> (16) and T<sub>εεεε</sub> (4) in closed form, their definitions, the 69 noise constants and the relations at fixed *f* | `eq:Gfit` |
-| [`stoch_rc.m`](anc/stoch_rc.m) | Divergent parts of the 73 stochastic amplitudes and the 176 renormalization conditions of the one-loop mixed sector | `tab:rcS3`, `tab:rcS2`, `tab:rcS1` |
+| [`theta_templates.m`](anc/theta_templates.m) | The seven three-leg templates Θ<sub>T</sub> of the stress sector in closed form, with exact check values | `eq:templates`, `eq:Theta313`; supplement Sec. 2 |
+| [`s_matrix.m`](anc/s_matrix.m) | The *s* matrix: the 42 dressed stress labels over the minimal counterterm set | `eq:minimalset`; supplement Sec. 3 |
+| [`thetadm.m`](anc/thetadm.m) | θ<sup>DM</sup><sub>a</sub>, the divergent parts of the 49 amplitudes of the counterterm at the matter point, in units of σ<sup>2</sup><sub>−2</sub>(Λ) | supplement Table V |
+| [`p24_block.m`](anc/p24_block.m) | The P<sup>ctr</sup><sub>24</sub> block of the two-loop power spectrum counterterm (102 rows) | `eq:p24closed`; supplement Table VII |
+| [`dh_weights.m`](anc/dh_weights.m) | Double-hard weights of the tracer kernels (103 weights at k<sup>4</sup>, k<sup>2</sup>, k<sup>0</sup>) and of dark matter | `eq:P15dh`; supplement Eq. 32 |
+| [`stoch_kernels.m`](anc/stoch_kernels.m) | The 73 kernels of the stochastic trispectrum bases G<sub>3</sub> (53), G<sub>2</sub> (16) and T<sub>εεεε</sub> (4) in closed form, their definitions, the 69 noise constants and the relations at fixed *f* | `eq:Gfit`; supplement Sec. 9 |
+| [`stoch_rc.m`](anc/stoch_rc.m) | Divergent parts of the 73 stochastic amplitudes and the 176 renormalization conditions of the one-loop mixed sector | `sec:stochrc`; supplement Tables XII-XIV, Secs. 11.3-11.4 |
 
 ## Machine-readable lists: stochastic sector of dark matter
 
@@ -102,7 +103,7 @@ Get["anc/stoch_kernels.m"];
 the checks. Every expression transcribed from the paper was compared exactly with an independent parse of its LaTeX
 source, at random rational values of all symbols. The closed forms that are not transcribed from the paper
 (`theta_templates.m`, the long stochastic kernels and the kernels eliminated at fixed *f*) were checked exactly against
-the kernels assembled from their definitions. `README.txt` also keeps the change notes of the files.
+the kernels assembled from their definitions.
 
 ## Citation
 
@@ -116,3 +117,8 @@ the kernels assembled from their definitions. `README.txt` also keeps the change
   year    = {2026}
 }
 ```
+
+## License
+
+The contents of this repository are released under the [MIT License](LICENSE). The file `anc/aas_macros.sty` is the
+journal-macro file distributed with the ADS abstract service and is included only to compile the LaTeX sources.
